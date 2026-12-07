@@ -38,9 +38,6 @@ html, body {
   }
 }
 
-.blog-post {
-  color: var(--fg-2);
-}
 
 h1, h2, h3, h4, h5, h6, .menu a {
   font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
@@ -79,40 +76,6 @@ a.active {
 
 .reading-width {
   max-width: min(100%, 1200px);
-}
-
-.post-content * {
-  word-wrap: break-word;
-}
-.post-content {
-  code, pre {
-    background-color: var(--bg-4);
-    font-family: Consolas, 'Courier New', Courier, monospace;
-    overflow: auto;
-  }
-
-  :not(pre) code {
-    padding: .1em .2em;
-    border-radius: 10px;
-  }
-  pre {
-    padding: .4em .6em;
-  }
-
-  blockquote {
-    border-left: solid 4px var(--fg-5);
-    color: var(--fg-4);
-    margin-left: 0;
-    padding-left: 2em;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    margin-top: 1.5em;
-  }
-
-  img {
-    max-width: 100%;
-  }
 }
 
 select {

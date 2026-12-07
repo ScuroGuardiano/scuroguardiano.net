@@ -1,0 +1,30 @@
+@page "/{area}/{lang:regex(^(pl|en)$)}/{slug}"
+@model ScuroGuardiano.Net.Blog.Areas.Blog.Pages.Post
+
+<div class="post-wrapper">
+    <article class="blog-post reading-width">
+        @if (Model.ErrorMessage is not null)
+        {
+            <h1>@HttpContext.Response.StatusCode</h1>
+            <hr />
+            <p>@Model.ErrorMessage</p>
+        }
+        else if (Model.BlogPost is null)
+        {
+            <h1>For some reason post is null</h1>
+        }
+        else
+        {
+            <h1>@Model.BlogPost.Title</h1>
+            <div class="second-line">
+                <span class="date">@Model.BlogPost.PublishedAt.ToString("D")</span>
+            </div>
+
+            <hr/>
+
+            <div class="post-content">
+                @Html.Raw(Model.BlogPost.Content)
+            </div>
+        }
+    </article>
+</div>

@@ -1,10 +1,20 @@
 ﻿@page
+@model BlogIndexModel
 
 @{
     ViewData["Title"] = "Blog";
     ViewData["Particles"] = true;
 }
 
-<div>
-    <h1>Poxxsty</h1>
+<div class="blog">
+    <h1>Posty</h1>
+
+    <ul>
+    @foreach (var post in Model.Posts)
+    {
+        <li>
+            <vc:blog-post-list-element language="pl" post="@post"></vc:blog-post-list-element>
+        </li>
+    }
+    </ul>
 </div>

@@ -225,10 +225,11 @@ internal partial class BlogIndexer : IDisposable
             return null;
         }
 
-        var slug = _slugifier.Slugify(frontMatter.Title);
+        // Slug z front matter i tak wrapuję w slugify, na wypadek gdyby miał coś nie-url friendly
+        var slug = _slugifier.Slugify(frontMatter.Slug ?? frontMatter.Title);
         if (string.IsNullOrWhiteSpace(slug))
         {
-            LogPostInvalidTitle(file);
+            LogPostInvalidTitleOrSlug(file);
             return null;
         }
 
@@ -237,6 +238,7 @@ internal partial class BlogIndexer : IDisposable
             Title = frontMatter.Title,
             Slug = slug,
             Tags = frontMatter.Tags,
+            Description = frontMatter.Description,
             FileName = file,
             CreatedAt = frontMatter.CreatedAt,
             PublishedAt = frontMatter.PublishedAt

@@ -1,0 +1,13 @@
+@namespace ScuroGuardiano.Net.Blog.Areas.Blog.Components.BlogPostListElement
+@model BlogPostListElementModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<article>
+    <h3><a asp-area="Blog" asp-page="/Post" asp-route-lang="@Model.Language" asp-route-slug="@Model.Post.Slug">@Model.Post.Title</a></h3>
+    <div class="second-line">
+        <span class="date">@Model.Post.PublishedAt.ToString("dd MMM yyyy")</span>
+    </div>
+    <p class="description">
+        @Model.Post.Description
+    </p>
+</article>

@@ -1,6 +1,8 @@
 ---
 title: I am not okay
 createdAt: 2026-11-08
+publishedAt: 2026-11-08
+description: I played too much beat saber yesterday
 ---
 # I am not okay :((
 

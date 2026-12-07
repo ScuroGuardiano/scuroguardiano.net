@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -30,6 +32,8 @@ public class Plugin : AbstractPlugin
             .CollapseReplacement()
             .Build()
         );
+
+        services.AddScoped<BlogService>();
 
         services.AddHostedService<BlogDirectoryWatcher>();
 

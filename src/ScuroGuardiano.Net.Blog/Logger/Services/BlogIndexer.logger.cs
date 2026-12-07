@@ -10,8 +10,8 @@ internal partial class BlogIndexer
     [LoggerMessage(LogLevel.Error, "Post {PostFile} nie zawiera poprawnego front matter, zostaje zignorowany")]
     partial void LogPostInvalidFrontMatter(string postFile);
 
-    [LoggerMessage(LogLevel.Error, "Post {PostFile} nie posiada poprawnego tytułu, zostaje zignorowany")]
-    partial void LogPostInvalidTitle(string postFile);
+    [LoggerMessage(LogLevel.Error, "Post {PostFile} nie posiada poprawnego tytułu lub slugu, zostaje zignorowany")]
+    partial void LogPostInvalidTitleOrSlug(string postFile);
 
     [LoggerMessage(LogLevel.Error, "Wystąpił błąd podczas indeksowania pliku {PostFile}, zostaje zignorowany. Dane błędu: {ExceptionStringified}")]
     partial void LogPostFileIndexException(string postFile, string exceptionStringified, Exception exception);

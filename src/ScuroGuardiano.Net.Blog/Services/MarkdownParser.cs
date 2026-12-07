@@ -35,7 +35,7 @@ public class MarkdownParser
     public T? DeserializeFrontMatter<T>([StringSyntax("Markdown")] string markdownText)
         where T : class
     {
-        // TODO: we may think about optimizing that
+        // TODO: we may think about optimizing that, only parsing yaml matter
         var markdownDocument = Markdown.Parse(markdownText, IndexPipeline);
         var yamlBlock = markdownDocument
             .Descendants<YamlFrontMatterBlock>()
@@ -48,5 +48,10 @@ public class MarkdownParser
 
         var yamlText = yamlBlock.Lines.ToString();
         return YamlDeserializer.Deserialize<T>(yamlText);
+    }
+
+    public string RenderToHtml([StringSyntax("Markdown")] string markdownText)
+    {
+        return Markdown.ToHtml(markdownText, RenderPipeline);
     }
 }

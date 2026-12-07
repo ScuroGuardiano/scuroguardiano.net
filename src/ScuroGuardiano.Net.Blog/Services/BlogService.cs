@@ -9,12 +9,14 @@ internal class BlogService
     private readonly ILogger<BlogService> _logger;
     private BlogOptions _options;
     private readonly BlogIndexer _blogIndexer;
+    private readonly MarkdownParser _markdownParser;
 
-    public BlogService(ILogger<BlogService> logger, IOptionsSnapshot<BlogOptions> options, BlogIndexer blogIndexer)
+    public BlogService(ILogger<BlogService> logger, IOptionsSnapshot<BlogOptions> options, BlogIndexer blogIndexer, MarkdownParser markdownParser)
     {
         _logger = logger;
         _options = options.Value;
         _blogIndexer = blogIndexer;
+        _markdownParser = markdownParser;
     }
 
     public IReadOnlyList<BlogPost> ListBlogPosts()
@@ -22,5 +24,20 @@ internal class BlogService
         return _blogIndexer.Posts.Values
             .OrderByDescending(p => p.CreatedAt)
             .ToArray();
+    }
+
+    public async Task<BlogPostWithContent?> GetBlogPostWithContentAsync(string slug)
+    {
+        var post = _blogIndexer.Posts.GetValueOrDefault(slug.ToLowerInvariant());
+
+        if (post is null)
+        {
+            return null;
+        }
+
+        var markdown = await File.ReadAllTextAsync(Path.Join(_options.PostsDirectory, post.FileName));
+        var html = _markdownParser.RenderToHtml(markdown);
+
+        return new BlogPostWithContent(post, html);
     }
 }

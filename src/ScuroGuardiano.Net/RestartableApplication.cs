@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.ResponseCompression;
 using ScuroGuardiano.Net.Helpers;
 using ScuroGuardiano.Net.Plugins;
@@ -66,7 +67,13 @@ public class RestartableApplication
         builder.Services.AddSingleton(this);
 
         builder.Services.AddSerilog();
-        var mvcBuilder = builder.Services.AddRazorPages();
+        builder.Services.AddControllers();
+        var mvcBuilder = builder.Services
+            .AddRazorPages()
+            .AddRazorOptions(options =>
+            {
+                options.AreaPageViewLocationFormats.Add("/Areas/{2}/{0}" + RazorViewEngine.ViewExtension);
+            });
 
         foreach (var plugin in _pluginManager.Plugins)
         {
@@ -90,6 +97,11 @@ public class RestartableApplication
             options.Providers.Add<GzipCompressionProvider>();
         });
 
+        builder.Services.Configure<RouteOptions>(options =>
+        {
+            options.LowercaseUrls = true;
+        });
+
         builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
         {
             options.Level = CompressionLevel.Fastest;
@@ -99,7 +111,6 @@ public class RestartableApplication
         {
             options.Level = CompressionLevel.SmallestSize;
         });
-
 
         _webApplication = builder.Build();
     }
@@ -146,6 +157,7 @@ public class RestartableApplication
         app.MapStaticAssets();
         app.MapRazorPages()
             .WithStaticAssets();
+        app.MapControllers();
 
         foreach (var plugin in _pluginManager.Plugins)
         {

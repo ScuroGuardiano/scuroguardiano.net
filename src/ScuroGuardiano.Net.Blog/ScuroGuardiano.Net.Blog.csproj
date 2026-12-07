@@ -28,4 +28,7 @@
       <PackageReference Include="YamlDotNet" Version="18.1.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <UpToDateCheckInput Remove="Components\BlogPostListElement.razor" />
+    </ItemGroup>
 </Project>

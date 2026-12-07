@@ -1,0 +1,45 @@
+.post-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.blog-post {
+    background-color: var(--bg-3);
+    color: var(--fg-2);
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.post-content {
+    width: 100%;
+}
+
+.post-content * {
+    word-wrap: break-word;
+}
+
+.post-content code, .post-content pre {
+  background-color: var(--bg-4);
+  font-family: Consolas, "Courier New", Courier, monospace;
+  overflow: auto;
+}
+.post-content code:not(pre code) {
+  padding: 0.1em 0.2em;
+  border-radius: 10px;
+}
+.post-content pre {
+  padding: 0.4em 0.6em;
+}
+.post-content blockquote {
+  border-left: solid 4px var(--fg-5);
+  color: var(--fg-4);
+  margin-left: 0;
+  padding-left: 2em;
+}
+.post-content h1, .post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6 {
+  margin-top: 1.5em;
+}
+.post-content img {
+  max-width: 100%;
+}
