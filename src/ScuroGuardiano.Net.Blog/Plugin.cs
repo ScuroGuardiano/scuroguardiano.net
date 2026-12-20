@@ -48,7 +48,7 @@ public class Plugin : AbstractPlugin
             Directory.CreateDirectory(blogPostsDirectory);
         }
 
-        var blogIndexer = services.GetRequiredService<Services.BlogIndexer>();
+        var blogIndexer = services.GetRequiredService<BlogIndexer>();
         await blogIndexer.IndexAsync();
     }
 

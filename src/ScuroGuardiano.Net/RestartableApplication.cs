@@ -63,6 +63,7 @@ public class RestartableApplication
     public async Task Configure()
     {
         var builder = WebApplication.CreateBuilder(_args);
+
         builder.Services.AddSingleton(_pluginManager);
         builder.Services.AddSingleton(this);
 
