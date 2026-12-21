@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Markdig;
 using Markdig.Extensions.Yaml;
 using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
 using Microsoft.Extensions.Options;
 using YamlDotNet.Serialization.NamingConventions;
 using IYamlDeserializer = YamlDotNet.Serialization.IDeserializer;
@@ -53,5 +54,12 @@ public class MarkdownParser
     public string RenderToHtml([StringSyntax("Markdown")] string markdownText)
     {
         return Markdown.ToHtml(markdownText, RenderPipeline);
+    }
+
+    public string RenderToHtml([StringSyntax("Markdown")] string markdownText, Action<IEnumerable<LinkInline>> rewriter)
+    {
+        var document = Markdown.Parse(markdownText, RenderPipeline);
+        rewriter(document.Descendants<LinkInline>());
+        return document.ToHtml(RenderPipeline);
     }
 }

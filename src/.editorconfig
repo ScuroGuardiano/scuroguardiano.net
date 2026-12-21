@@ -1,0 +1,6 @@
+[*.cs]
+dotnet_diagnostic.CA1416.severity = none
+
+[*.css]
+indent_size = 2
+indent_style = space

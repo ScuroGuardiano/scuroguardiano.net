@@ -5,7 +5,7 @@
 }
 
 .blog-post {
-    background-color: var(--bg-3);
+    /*background-color: var(--bg-3);*/
     color: var(--fg-2);
     padding: 0 1rem;
     width: 100%;
@@ -15,31 +15,90 @@
     width: 100%;
 }
 
-.post-content * {
-    word-wrap: break-word;
+::deep .post-content * {
+  word-wrap: break-word;
 }
 
-.post-content code, .post-content pre {
-  background-color: var(--bg-4);
-  font-family: Consolas, "Courier New", Courier, monospace;
+::deep .post-content h1,
+::deep .post-content h2,
+::deep .post-content h3 {
+  margin-top: 2rem;
+  color: var(--accent);
+}
+
+::deep .post-content h1::before {
+  content: '# ';
+}
+
+::deep .post-content h1 {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--accent);
+}
+
+::deep .post-content code, .post-content pre {
+  display: block;
+  background-color: var(--bg-3);
+  line-height: 1.4;
+  font-family: var(--monospace-font), monospace;
   overflow: auto;
+
+  padding: 0.4rem 0.4rem;
 }
-.post-content code:not(pre code) {
-  padding: 0.1em 0.2em;
-  border-radius: 10px;
+::deep .post-content code:not(pre code) {
+  display: inline;
+  padding: 0.2rem 0.3rem;
+  border-radius: 4px;
 }
-.post-content pre {
+::deep .post-content pre {
   padding: 0.4em 0.6em;
 }
-.post-content blockquote {
+::deep .post-content blockquote {
   border-left: solid 4px var(--fg-5);
   color: var(--fg-4);
   margin-left: 0;
   padding-left: 2em;
 }
-.post-content h1, .post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6 {
+::deep .post-content h1, .post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6 {
   margin-top: 1.5em;
 }
-.post-content img {
+::deep .post-content img {
   max-width: 100%;
+  display: block;
+  margin: .5rem auto;
+}
+
+::deep .post-content .title-page {
+  display: none;
+}
+
+::deep .post-content .markdown-alert
+{
+  display: flow-root;
+  border-left: solid 4px var(--fg-5);
+  color: var(--fg-3);
+  margin-left: 0;
+  padding-left: 2rem;
+  padding-right: 1rem;
+}
+
+::deep .post-content .markdown-alert-title svg
+{
+  margin-right: 0.5rem;
+  transform: translateY(12.5%);
+  width: 24px;
+  height: 24px;
+  fill: var(--fg-5);
+}
+
+::deep .post-content .markdown-alert-title
+{
+  font-size: 24px;
+  line-height: 24px;
+}
+
+::deep .post-content .markdown-alert-note {
+  border-color: limegreen;
+  background: #213b21;
+  padding-top: 0;
+  padding-bottom: 0;
 }

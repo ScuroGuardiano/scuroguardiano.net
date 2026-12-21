@@ -36,7 +36,16 @@ internal class BlogService
         }
 
         var markdown = await File.ReadAllTextAsync(Path.Join(_options.PostsDirectory, post.FileName));
-        var html = _markdownParser.RenderToHtml(markdown);
+        var html = _markdownParser.RenderToHtml(markdown, links =>
+        {
+            foreach (var link in links)
+            {
+                if (link is { IsImage: true, Url: {} url } && !url.StartsWith('/'))
+                {
+                    link.Url = $"/blog/{slug}/{url}";
+                }
+            }
+        });
 
         return new BlogPostWithContent(post, html);
     }

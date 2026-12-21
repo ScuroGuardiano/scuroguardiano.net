@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,7 +14,7 @@ public abstract class AbstractPlugin
         return Task.CompletedTask;
     }
 
-    public virtual Task BeforeStartAsync(IServiceProvider services)
+    public virtual Task BeforeStartAsync(WebApplication app)
     {
         return Task.CompletedTask;
     }

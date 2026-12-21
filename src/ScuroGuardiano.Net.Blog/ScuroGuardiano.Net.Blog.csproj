@@ -24,6 +24,7 @@
 
     <ItemGroup>
       <PackageReference Include="Markdig" Version="1.4.0" />
+      <PackageReference Include="ScuroGuardiano.ChrootFileProvider.AspNetCore" Version="0.1.0" />
       <PackageReference Include="ScuroGuardiano.Slugify" Version="1.0.0" />
       <PackageReference Include="YamlDotNet" Version="18.1.0" />
     </ItemGroup>

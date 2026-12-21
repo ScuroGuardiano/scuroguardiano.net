@@ -162,7 +162,7 @@ public class RestartableApplication
 
         foreach (var plugin in _pluginManager.Plugins)
         {
-            await plugin.BeforeStartAsync(app.Services);
+            await plugin.BeforeStartAsync(app);
         }
 
         await app.StartAsync();
