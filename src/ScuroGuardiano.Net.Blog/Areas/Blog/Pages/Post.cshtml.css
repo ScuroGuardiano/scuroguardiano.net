@@ -6,7 +6,7 @@
 
 .blog-post {
     /*background-color: var(--bg-3);*/
-    color: var(--fg-2);
+    color: var(--fg);
     padding: 0 1rem;
     width: 100%;
 }
@@ -37,7 +37,7 @@
 
 ::deep .post-content code, .post-content pre {
   display: block;
-  background-color: var(--bg-3);
+  background-color: var(--code-bg);
   line-height: 1.4;
   font-family: var(--monospace-font), monospace;
   overflow: auto;
@@ -75,7 +75,7 @@
 {
   display: flow-root;
   border-left: solid 4px var(--fg-5);
-  color: var(--fg-3);
+  color: var(--markdown-alert-fg);
   margin-left: 0;
   padding-left: 2rem;
   padding-right: 1rem;
@@ -97,8 +97,8 @@
 }
 
 ::deep .post-content .markdown-alert-note {
-  border-color: limegreen;
-  background: #213b21;
+  border-color: var(--note-border-color);
+  background: var(--note-bg);
   padding-top: 0;
   padding-bottom: 0;
 }

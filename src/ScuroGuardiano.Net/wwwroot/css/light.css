@@ -1,0 +1,19 @@
+:root, .light {
+  --fg: #4b3621;
+  --fg-2: #5a4227;
+  --fg-3: #715531;
+  --fg-4: #856539;
+  --fg-5: #a17a45;
+  --fg-6: var(--fg-5);
+  --bg: #e3ceb9;
+  --bg-2: #dcc1a7;
+  --bg-3: #d4b595;
+  --bg-4: #cda882;
+  --accent: #355C7D;
+
+  --code-bg: var(--bg-2);
+  --markdown-alert-fg: var(--fg-2);
+  --note-bg: #DCE0C8;
+  --note-fg: var(--fg);
+  --note-border-color: limegreen;
+}

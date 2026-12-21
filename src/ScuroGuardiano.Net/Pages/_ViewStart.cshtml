@@ -1,3 +1,6 @@
 ﻿@{
   Layout = "_Layout";
+
+  var theme = Context.Request.Cookies["theme"] ?? "system";
+  ViewBag.Theme = theme;
 }

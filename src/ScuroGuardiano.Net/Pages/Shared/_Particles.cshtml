@@ -1,18 +1,43 @@
 @if (ViewData["Particles"] is true)
 {
-    <canvas id="particles" data-ignore-morph></canvas>
+    <particle-canvas data-ignore-morph>
+        <canvas id="particles" data-ignore-morph></canvas>
+    </particle-canvas>
 }
 
 <script src="~/js/particles.js" data-ignore-morph></script>
+
 <script data-ignore-morph>
-    (function() {
-        const particleCanvas = document.getElementById("particles");
-        if (!particleCanvas)
-        {
-            return;
+    class ParticleCanvasElement extends HTMLElement {
+        #destroyTimer = null;
+
+        connectedCallback() {
+            if (this.#destroyTimer !== null) {
+                clearTimeout(this.#destroyTimer);
+                this.#destroyTimer = null;
+            }
+
+            if (this.component) {
+                return;
+            }
+
+            const canvas = this.querySelector("canvas") ?? this;
+            const count = Number(this.dataset.count ?? 100);
+            this.component = new ParticleComponent(canvas, count);
+            this.component.run();
         }
 
-        const particlesComponent = new ParticleComponent(particleCanvas, 100);
-        particlesComponent.run();
-    })();
+        disconnectedCallback() {
+            this.#destroyTimer = setTimeout(() => {
+                this.#destroyTimer = null;
+                if (!this.isConnected) {
+                    this.component?.destroy();
+                    this.component = null;
+                }
+            }, 16);
+        }
+    }
+
+    customElements.define("particle-canvas", ParticleCanvasElement);
 </script>
+

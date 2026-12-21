@@ -1,0 +1,19 @@
+:root, .dark {
+  --fg: rgba(255, 255, 255, 0.87);
+  --fg-2: rgba(255, 255, 255, 0.75);
+  --fg-3: rgba(255, 255, 255, 0.65);
+  --fg-4: rgba(255, 255, 255, 0.6);
+  --fg-5: rgba(255, 255, 255, 0.4);
+  --fg-6: rgba(255, 255, 255, 0.25);
+  --bg: #111;
+  --bg-2: #151515;
+  --bg-3: #242424;
+  --bg-4: #303030;
+  --accent: #f9d2ff;
+
+  --code-bg: var(--bg-3);
+  --markdown-alert-fg: var(--fg-3);
+  --note-bg: #213b23;
+  --note-fg: var(--fg-3);
+  --note-border-color: limegreen;
+}
