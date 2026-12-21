@@ -10,10 +10,6 @@
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/ScuroGuardiano.Net.styles.css" asp-append-version="true"/>
-
-
-    <style>
-    </style>
 </head>
 <body data-on:popstate__window="@@get(location.pathname + location.search)">
 <div class="layout">
@@ -28,11 +24,10 @@
             &copy; 2026 - ScuroGuardiano
         </div>
     </footer>
-
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
-    @await RenderSectionAsync("Scripts", false)
 </div>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", false)
 
 @await Html.PartialAsync("_Particles")
 
