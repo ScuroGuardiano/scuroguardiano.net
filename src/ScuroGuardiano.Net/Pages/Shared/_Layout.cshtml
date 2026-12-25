@@ -1,4 +1,8 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var theme = Context.Request.Cookies["theme"] ?? "system";
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
@@ -8,7 +12,7 @@
     <script type="module" src="~/lib/datastar.min.js"></script>
     <script type="importmap"></script>
 
-    @switch (ViewBag.Theme)
+    @switch (theme)
     {
         case "dark":
             <link id="theme-stylesheet" rel="stylesheet" href="~/css/dark.css"/>
